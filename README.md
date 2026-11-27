@@ -17,6 +17,7 @@ market data with a locked test period, and its README reports the numbers, inclu
 | Project | What it is | Headline result |
 |---|---|---|
 | [**FAgent**](https://github.com/MXGao-A/FAgent) | LLM research agent that mines formulaic alpha factors on CSI 300 (RD-Agent-style loop, written from scratch) | LLM factors beat a same-budget random search out of sample; backtest matches Qlib to ρ = 0.9998 |
+| [**us-equity-signal-research**](https://github.com/MXGao-A/us-equity-signal-research) | Point-in-time US equity database (CRSP, Compustat, I/B/E/S; 2.5M stock-months) and 18 pre-specified stock-selection signals tested by size universe | small-cap long-only portfolio +8.2%/yr net over its universe (IR 1.1); holds in a locked 2022–2025 sample |
 | [**spx-vol-surface**](https://github.com/MXGao-A/spx-vol-surface) | Arbitrage-free SPX implied-volatility surface: SVI / SSVI, Heston (Carr–Madan FFT), SABR on real option chains | 0.29 vol-pt RMSE on 1,616 quotes, no static arbitrage |
 | [**mc-pricing-engine**](https://github.com/MXGao-A/mc-pricing-engine) | Header-only C++17 Monte Carlo engine: Heston QE, Longstaff–Schwartz, pathwise / LR Greeks, OpenMP, pybind11 | all pricers within 0.1% of closed form; 1,335× variance reduction |
 | [**ashare-risk-model**](https://github.com/MXGao-A/ashare-risk-model) | Barra-style factor risk model and long-only optimiser for point-in-time CSI 300 | test bias statistic 1.006 vs 1.095 for sample covariance |
