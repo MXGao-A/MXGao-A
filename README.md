@@ -14,16 +14,16 @@ market data with a locked test period, and its README reports the numbers, inclu
 
 #### Research projects
 
-| Project | What it is | Headline result |
+| Project | What it is for | What it delivers |
 |---|---|---|
-| [**FAgent**](https://github.com/MXGao-A/FAgent) | LLM research agent that mines formulaic alpha factors on CSI 300 (RD-Agent-style loop, written from scratch) | LLM factors beat a same-budget random search out of sample; backtest matches Qlib to ρ = 0.9998 |
-| [**us-equity-signal-research**](https://github.com/MXGao-A/us-equity-signal-research) | Point-in-time US equity database (CRSP, Compustat, I/B/E/S; 2.5M stock-months) and 18 pre-specified stock-selection signals tested by size universe | small-cap long-only portfolio +8.2%/yr net over its universe (IR 1.1); holds in a locked 2022–2025 sample |
-| [**spx-vol-surface**](https://github.com/MXGao-A/spx-vol-surface) | Arbitrage-free SPX implied-volatility surface: SVI / SSVI, Heston (Carr–Madan FFT), SABR on real option chains | 0.29 vol-pt RMSE on 1,616 quotes, no static arbitrage |
-| [**mc-pricing-engine**](https://github.com/MXGao-A/mc-pricing-engine) | Header-only C++17 Monte Carlo engine: Heston QE, Longstaff–Schwartz, pathwise / LR Greeks, OpenMP, pybind11 | all pricers within 0.1% of closed form; 1,335× variance reduction |
-| [**ashare-risk-model**](https://github.com/MXGao-A/ashare-risk-model) | Barra-style factor risk model and long-only optimiser for point-in-time CSI 300 | test bias statistic 1.006 vs 1.095 for sample covariance |
-| [**vol-forecasting**](https://github.com/MXGao-A/vol-forecasting) | GARCH vs HAR volatility forecasting on the CSI 300 and 231 member stocks | log-HAR beats GARCH for 92% of stocks at 1 day (DM t = −7.1) |
-| [**QuantStock**](https://github.com/MXGao-A/QuantStock) | GBDT and deep-learning (LSTM / GRU / Transformer) stock ranking on CSI 300, leakage-free costed backtest | test rank IC 0.046–0.062 |
-| [**TradeRules**](https://github.com/MXGao-A/TradeRules) | Online portfolio-selection rules (OLMAR, PAMR, Anticor, ONS…) tested honestly on CSI 100 | mean-reversion rules lose money: daily A-share moves continue |
+| [**FAgent**](https://github.com/MXGao-A/FAgent) | Using an LLM as a factor researcher without fooling yourself: it proposes formulas, code tests them on data it is never shown the test period of, every proposal is logged | LLM-proposed factors keep their predictive sign out of sample 85% of the time vs 68% for a same-budget random search |
+| [**us-equity-signal-research**](https://github.com/MXGao-A/us-equity-signal-research) | Finding where US stock-selection signals are actually tradable after costs | a small-cap long-only portfolio beats its universe by 8.2%/yr net (IR 1.1); the bigger micro-cap edge disappears at realistic costs |
+| [**spx-vol-surface**](https://github.com/MXGao-A/spx-vol-surface) | A smooth, arbitrage-free SPX volatility surface to price and hedge options off, plus Heston / SABR calibration and hedge-ratio analysis | fits 1,616 real quotes to 0.29 vol points with no static arbitrage |
+| [**mc-pricing-engine**](https://github.com/MXGao-A/mc-pricing-engine) | Pricing path-dependent exotics (Asians, barriers, autocallables, American options) fast, with error bars and Greeks | control variates give the same accuracy with 1/1,335 of the paths; 8.4× faster than NumPy |
+| [**ashare-risk-model**](https://github.com/MXGao-A/ashare-risk-model) | Forecasting the risk of a China A-share portfolio and building lower-risk portfolios | risk forecasts unbiased out of sample (bias 1.006); minimum-variance portfolio at 13.6% vol vs 19.2% for the CSI 300 |
+| [**vol-forecasting**](https://github.com/MXGao-A/vol-forecasting) | Choosing a volatility forecaster for risk limits and volatility targeting | vol-targeted CSI 300 exposure: volatility 19.5% → 14.3%, max drawdown −33% → −28% |
+| [**QuantStock**](https://github.com/MXGao-A/QuantStock) | Comparing gradient boosting and deep nets for daily stock ranking, on a backtest without look-ahead and with costs | 11.7–15.4%/yr net vs 4.4% for the CSI 300 (2018–2020), with the caveat that 2.7 years is not significant |
+| [**TradeRules**](https://github.com/MXGao-A/TradeRules) | Checking whether published online portfolio-selection rules survive real A-share trading | they don't: mean-reversion rules lose money after costs because daily A-share moves continue |
 
 #### Toolkit
 
